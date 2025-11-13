@@ -3,9 +3,9 @@ VERSION 0.8
 FROM alpine:3.18
 ARG NATIVEARCH
 IF [ "$NATIVEARCH" = "arm64" ]
-    FROM arm64v8/openjdk:19-slim
+    FROM arm64v8/openjdk:19-rc-slim
 ELSE
-    FROM --platform="linux/$NATIVEARCH" openjdk:19-slim
+    FROM --platform="linux/$NATIVEARCH" openjdk:19-rc-slim
 END
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
